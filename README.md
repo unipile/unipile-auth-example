@@ -1,0 +1,29 @@
+# Authenticate with Auth Intents
+
+This repository contains a kind of open sourced version of the Hosted Auth, for many web technologies.
+
+It is used as a support for our [Authenticate with Auth Intents](https://developer.unipile.com/v2.0/docs/authenticate-with-auth-intents) guide.
+
+If you want a low-code solution to link Accounts, please refere to our [Hosted Auth](https://developer.unipile.com/v2.0/docs/link-accounts) guide.
+
+# Introduction
+
+To allow users to authenticate their accounts from within your application, the steps will vary depending on the authentication flow used by the provider:
+
+- [Credentials Flow](https://developer.unipile.com/v2.0/docs/credentials-flow) : The provider accepts a set of credentials—such as a username and password, tokens, or connection parameters. During this process, the provider may also require the user to solve additional challenges like Two-Factor Authentication (2FA), One-Time Passwords (OTP), CAPTCHAs, or in-app validations.
+- [QR Code Flow](https://developer.unipile.com/v2.0/docs/qr-code-flow) : The provider returns a QR code that must be displayed to the user. Your application should wait until the code is scanned and the authentication is completed. Each QR code have a short living time and must be refreshed when expired.
+- [OAuth Flow](https://developer.unipile.com/v2.0/docs/oauth-flow): The provider uses a standard OAuth process, which involves redirecting the user to a login and consent screen. Once the user grants permission, they are redirected back to your application.
+
+<br />
+
+Here is what flow is used by each Provider. Follow the guide accordingly.
+
+| Provider          | Flow             |
+| :---------------- | :--------------- |
+| LinkedIn          | Credentials Flow |
+| IMAP              | Credentials Flow |
+| Instagram         | Credentials Flow |
+| WhatsApp          | QR Code Flow     |
+| Telegram          | QR Code Flow     |
+| Google            | OAuth Flow       |
+| Microsoft Outlook | OAuth Flow       |
