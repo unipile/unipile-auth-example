@@ -2,7 +2,7 @@
 
 This repository contains a kind of open sourced version of the Hosted Auth, for many web technologies.
 
-It is used as a support for our [Authenticate with Auth Intents](https://developer.unipile.com/v2.0/docs/authenticate-with-auth-intents) guide.
+It is used as a support for our [Authenticate with Custom Auth](https://developer.unipile.com/v2.0/docs/authenticate-with-custom-auth) guide.
 
 If you want a low-code solution to link Accounts, please refere to our [Hosted Auth](https://developer.unipile.com/v2.0/docs/link-accounts) guide.
 
@@ -16,7 +16,7 @@ To allow users to authenticate their accounts from within your application, the 
 
 <br />
 
-Here is what flow is used by each Provider. Follow the guide accordingly.
+Here is what flow is used by each Provider. Follow the guide accordingly based on the provider integration guide.
 
 | Provider          | Flow             |
 | :---------------- | :--------------- |
@@ -27,3 +27,12 @@ Here is what flow is used by each Provider. Follow the guide accordingly.
 | Telegram          | QR Code Flow     |
 | Google            | OAuth Flow       |
 | Microsoft Outlook | OAuth Flow       |
+
+# Provider integration guides
+
+To learn how to build a custom auth wizard for specific channels, refer to provider integration guides :
+
+- [Link email accounts](https://developer.unipile.com/v2.0/docs/link-email-accounts)
+- [Link calendar accounts](https://developer.unipile.com/v2.0/docs/link-calendar-accounts)
+- [Link WhatsApp accounts](https://developer.unipile.com/v2.0/docs/link-whatsapp-accounts)
+- [Link LinkedIn accounts](https://developer.unipile.com/v2.0/docs/link-linkedin-accounts)
