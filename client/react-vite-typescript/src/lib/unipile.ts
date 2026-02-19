@@ -1,11 +1,11 @@
 import type {
-  SolveCheckpointBody,
-  SolveCheckpointResponseSuccess,
-  StartAuthIntentBody,
-  StartAuthIntentResponseSuccess,
+  StartAuthIntentData,
+  SolveCheckpointData,
+  StartAuthIntentResponse,
+  SolveCheckpointResponse,
 } from "unipile";
 
-export async function startAuthIntent(body: StartAuthIntentBody) {
+export async function startAuthIntent(body: StartAuthIntentData) {
   const response = await fetch("http://localhost:4000/auth-intent", {
     method: "POST",
     headers: {
@@ -21,10 +21,10 @@ export async function startAuthIntent(body: StartAuthIntentBody) {
 
   const data = await response.json();
 
-  return data as StartAuthIntentResponseSuccess;
+  return data as StartAuthIntentResponse;
 }
 
-export async function solveCheckpoint(body: SolveCheckpointBody) {
+export async function solveCheckpoint(body: SolveCheckpointData) {
   const response = await fetch("http://localhost:4000/solve-checkpoint", {
     method: "POST",
     headers: {
@@ -40,5 +40,5 @@ export async function solveCheckpoint(body: SolveCheckpointBody) {
 
   const data = await response.json();
 
-  return data as SolveCheckpointResponseSuccess;
+  return data as SolveCheckpointResponse;
 }

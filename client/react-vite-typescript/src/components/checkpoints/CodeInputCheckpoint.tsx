@@ -1,4 +1,4 @@
-import type { SolveCheckpointResponseSuccess } from "unipile";
+import type { SolveCheckpointResponse } from "unipile";
 import { solveCheckpoint } from "../../lib/unipile";
 
 export function CodeInputCheckpoint({
@@ -10,7 +10,7 @@ export function CodeInputCheckpoint({
   title: string;
   placeholder: string;
   intent_id: string;
-  onSuccess: (data: SolveCheckpointResponseSuccess) => void;
+  onSuccess: (data: SolveCheckpointResponse) => void;
 }) {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();

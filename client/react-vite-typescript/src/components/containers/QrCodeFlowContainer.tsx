@@ -1,6 +1,6 @@
 import qrcode from "qrcode";
 import { useEffect, useRef, useState } from "react";
-import type { Account, StartAuthIntentResponseSuccess } from "unipile";
+import type { SolveCheckpointResponse, GetAccountResponse } from "unipile";
 import { solveCheckpoint, startAuthIntent } from "../../lib/unipile";
 
 export function QrCodeFlowContainer({
@@ -10,10 +10,10 @@ export function QrCodeFlowContainer({
 }) {
   const hasMounted = useRef(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [account, setAccount] = useState<Account>();
+  const [account, setAccount] = useState<GetAccountResponse>();
   const [shouldRetry, setShouldRetry] = useState(false);
 
-  const handleSuccess = (response: StartAuthIntentResponseSuccess) => {
+  const handleSuccess = (response: SolveCheckpointResponse) => {
     if (response.object === "AuthenticationQrCode") {
       // Display the QR Code
       qrcode.toCanvas(canvasRef.current, response.qrcode);

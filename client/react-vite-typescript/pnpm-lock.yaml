@@ -18,8 +18,8 @@ importers:
         specifier: ^19.1.0
         version: 19.1.0(react@19.1.0)
       unipile:
-        specifier: file:../../../unipile-node
-        version: file:../../../unipile-node
+        specifier: file:../../../unipile-sdks/unipile-node
+        version: file:../../../unipile-sdks/unipile-node
     devDependencies:
       '@eslint/js':
         specifier: ^9.25.0
@@ -1140,9 +1140,8 @@ packages:
   undici-types@7.8.0:
     resolution: {integrity: sha512-9UJ2xGDvQ43tYyVMpuHlsgApydB8ZKfVYTsLDhXkFL/6gfkp+U8xTGdh8pMJv1SpZna0zxG1DwsKZsreLbXBxw==}
 
-  unipile@file:../../../unipile-node:
-    resolution: {directory: ../../../unipile-node, type: directory}
-    engines: {node: '>=18'}
+  unipile@file:../../../unipile-sdks/unipile-node:
+    resolution: {directory: ../../../unipile-sdks/unipile-node, type: directory}
 
   update-browserslist-db@1.1.3:
     resolution: {integrity: sha512-UxhIZQ+QInVdunkDAaiazvvT/+fXL5Osr0JZlJulepYu6Jd7qJtDZjlur0emRlT71EN3ScPoE7gvsuIKKNavKw==}
@@ -2245,7 +2244,7 @@ snapshots:
 
   undici-types@7.8.0: {}
 
-  unipile@file:../../../unipile-node: {}
+  unipile@file:../../../unipile-sdks/unipile-node: {}
 
   update-browserslist-db@1.1.3(browserslist@4.25.0):
     dependencies:

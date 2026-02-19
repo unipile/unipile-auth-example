@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import type { SolveCheckpointResponseSuccess } from "unipile";
+import type { SolveCheckpointResponse } from "unipile";
 import { solveCheckpoint } from "../../lib/unipile";
 
 export function ActionCheckpoint({
@@ -9,7 +9,7 @@ export function ActionCheckpoint({
 }: {
   title: string;
   intent_id: string;
-  onSuccess: (data: SolveCheckpointResponseSuccess) => void;
+  onSuccess: (data: SolveCheckpointResponse) => void;
 }) {
   const waiting = useRef(false);
 

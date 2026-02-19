@@ -3,9 +3,12 @@ import cors from "cors";
 import parser from "body-parser";
 import "dotenv/config";
 
-import { Unipile } from "unipile";
+import { UnipileCustomAuth, UnipileAccounts } from "unipile";
 
-const unipile = new Unipile(process.env.UNIPILE_API_KEY || "");
+const key = process.env.UNIPILE_API_KEY ?? "";
+
+const customAuthApi = new UnipileCustomAuth({ key });
+const accountsApi = new UnipileAccounts({ key });
 
 const app = express();
 
@@ -16,57 +19,53 @@ app.use(parser.urlencoded({ extended: true }));
 app.use(express.json());
 
 app.post("/auth-intent", async (req: Request, res: Response) => {
-  const response = await unipile.authIntent.startAuthIntent(req.body);
+  const response = await customAuthApi.startAuthIntent({
+    body: req.body,
+  });
 
-  // Handle error
-  if (response.error || !response.data) {
-    res
-      .status(response.error?.status || 500)
-      .send(response.error?.type || "Internal Server Error");
-
+  // Handle Errors
+  if (response.error) {
+    res.status(response.response.status).send(response.error);
     return;
   }
 
-  // Return the Account, AuthenticationCheckpoint, AuthenticationQrCode or OauthUrl
   res.send(response.data);
 });
 
 app.post("/solve-checkpoint", async (req: Request, res: Response) => {
-  const response = await unipile.authIntent.solveCheckpoint(req.body);
+  const response = await customAuthApi.solveCheckpoint({
+    body: req.body,
+  });
 
-  // Handle error
-  if (response.error || !response.data) {
-    console.error(response.error);
-    res
-      .status(response.error?.status || 500)
-      .send(response.error?.type || "Internal Server Error");
-
+  // Handle Errors
+  if (response.error) {
+    res.status(response.response.status).send(response.error);
     return;
   }
 
-  // Return the Account, AuthenticationCheckpoint or AuthenticationQrCode
   res.send(response.data);
 });
 
 app.get("/oauth-callback", async (req: Request, res: Response) => {
-  // Get the full Account object
-  const response = await unipile.accounts.getAccount(
-    req.query.account_id as string
-  );
-
-  // Handle error
-  if (response.error || !response.data) {
-    console.error(response.error);
-    res
-      .status(response.error?.status || 500)
-      .send(response.error?.type || "Internal Server Error");
-
+  const account_id = req.query.account_id;
+  if (typeof account_id !== "string") {
+    res.status(400).send("Missing account_id");
     return;
   }
 
-  res.send(`Account ${response.data.name} is successfully authenticated`);
+  const response = await accountsApi.getAccount({ path: { account_id } });
+
+  // Handle Errors
+  if (response.error) {
+    res.status(response.response.status).send(response.error);
+    return;
+  }
+
+  res.send(
+    `Account ${response.data?.name ?? response.data?.id} is successfully authenticated`,
+  );
 });
 
-app.listen(3000, () => {
-  console.log("Server is running on port 3000");
+app.listen(4000, () => {
+  console.log("Server is running on port 4000");
 });

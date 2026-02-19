@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import type { SolveCheckpointResponseSuccess } from "unipile";
+import type { SolveCheckpointResponse } from "unipile";
 import { solveCheckpoint } from "../../lib/unipile";
 
 export function CaptchaCheckpoint({
@@ -11,7 +11,7 @@ export function CaptchaCheckpoint({
   intent_id: string;
   data: string;
   public_key: string;
-  onSuccess: (data: SolveCheckpointResponseSuccess) => void;
+  onSuccess: (data: SolveCheckpointResponse) => void;
 }) {
   const handleResolution = async (token: string) => {
     console.log(token);

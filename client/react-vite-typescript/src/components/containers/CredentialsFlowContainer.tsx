@@ -1,24 +1,28 @@
 import { useState } from "react";
 import type {
-  Account,
-  AuthenticationCheckpoint,
-  StartAuthIntentResponseSuccess,
+  SolveCheckpointResponse,
+  StartAuthIntentResponse,
+  GetAccountResponse,
 } from "unipile";
 import { CodeInputCheckpoint } from "../checkpoints/CodeInputCheckpoint";
 import { CaptchaCheckpoint } from "../checkpoints/CaptchaCheckpoint";
 import { ActionCheckpoint } from "../checkpoints/ActionCheckpoint";
 
+type AuthenticationCheckpoint = SolveCheckpointResponse & {
+  object: "AuthenticationCheckpoint";
+};
+
 export function CredentialsFlowContainer({
   children,
 }: {
   children: (
-    handleSuccess: (data: StartAuthIntentResponseSuccess) => void
+    handleSuccess: (data: StartAuthIntentResponse) => void,
   ) => React.ReactNode;
 }) {
   const [checkpoint, setCheckpoint] = useState<AuthenticationCheckpoint>();
-  const [account, setAccount] = useState<Account>();
+  const [account, setAccount] = useState<GetAccountResponse>();
 
-  const handleSuccess = (data: StartAuthIntentResponseSuccess) => {
+  const handleSuccess = (data: StartAuthIntentResponse) => {
     if (data.object === "AuthenticationCheckpoint") setCheckpoint(data);
     if (data.object === "Account") setAccount(data);
   };

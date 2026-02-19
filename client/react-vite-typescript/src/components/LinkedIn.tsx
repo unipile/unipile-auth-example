@@ -1,4 +1,4 @@
-import type { StartAuthIntentResponseSuccess } from "unipile";
+import type { StartAuthIntentResponse } from "unipile";
 import { CredentialsFlowContainer } from "./containers/CredentialsFlowContainer";
 import { useState } from "react";
 import { startAuthIntent } from "../lib/unipile";
@@ -6,7 +6,7 @@ import { startAuthIntent } from "../lib/unipile";
 export function LinkedInLogin({
   onSuccess,
 }: {
-  onSuccess: (data: StartAuthIntentResponseSuccess) => void;
+  onSuccess: (data: StartAuthIntentResponse) => void;
 }) {
   const [status, setStatus] = useState<
     "idle" | "loading" | "success" | "error"
