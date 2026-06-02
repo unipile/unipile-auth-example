@@ -4,7 +4,7 @@ This repository contains a kind of open sourced version of the Hosted Auth, for 
 
 It is used as a support for our [Authenticate with Custom Auth](https://developer.unipile.com/v2.0/docs/authenticate-with-custom-auth) guide.
 
-If you want a low-code solution to link Accounts, please refere to our [Hosted Auth](https://developer.unipile.com/v2.0/docs/link-accounts) guide.
+If you want a low-code solution to link Accounts, please refere to our [Hosted Auth](https://developer.unipile.com/v2.0/docs/authenticate-with-hosted-auth) guide.
 
 # Introduction
 
@@ -35,4 +35,6 @@ To learn how to build a custom auth wizard for specific channels, refer to provi
 - [Link email accounts](https://developer.unipile.com/v2.0/docs/link-email-accounts)
 - [Link calendar accounts](https://developer.unipile.com/v2.0/docs/link-calendar-accounts)
 - [Link WhatsApp accounts](https://developer.unipile.com/v2.0/docs/link-whatsapp-accounts)
-- [Link LinkedIn accounts](https://developer.unipile.com/v2.0/docs/link-linkedin-accounts)
+- [Link LinkedIn accounts](https://developer.unipile.com/v2.0/docs/linkedin-link-accounts)
+- [Link Instagram accounts](https://developer.unipile.com/v2.0/docs/link-instagram-accounts)
+- [Link Telegram accounts](https://developer.unipile.com/v2.0/docs/link-telegram-accounts)
