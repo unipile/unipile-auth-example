@@ -4,13 +4,19 @@ updates:
     directory: "/server/node-express-typescript"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 5
 
   - package-ecosystem: "npm"
     directory: "/client/react-vite-typescript"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 5
 
   - package-ecosystem: "pip"
     directory: "/server/python-fastapi"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 5

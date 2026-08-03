@@ -25,11 +25,11 @@ app.post("/auth-intent", async (req: Request, res: Response) => {
 
   // Handle Errors
   if (response.error) {
-    res.status(response.response.status).send(response.error);
+    res.status(response.response.status).json(response.error);
     return;
   }
 
-  res.send(response.data);
+  res.json(response.data);
 });
 
 app.post("/solve-checkpoint", async (req: Request, res: Response) => {
@@ -39,17 +39,17 @@ app.post("/solve-checkpoint", async (req: Request, res: Response) => {
 
   // Handle Errors
   if (response.error) {
-    res.status(response.response.status).send(response.error);
+    res.status(response.response.status).json(response.error);
     return;
   }
 
-  res.send(response.data);
+  res.json(response.data);
 });
 
 app.get("/oauth-callback", async (req: Request, res: Response) => {
   const account_id = req.query.account_id;
   if (typeof account_id !== "string") {
-    res.status(400).send("Missing account_id");
+    res.status(400).type("text/plain").send("Missing account_id");
     return;
   }
 
@@ -57,12 +57,13 @@ app.get("/oauth-callback", async (req: Request, res: Response) => {
 
   // Handle Errors
   if (response.error) {
-    res.status(response.response.status).send(response.error);
+    res.status(response.response.status).json(response.error);
     return;
   }
 
-  res.send(
-    `Account ${response.data?.name ?? response.data?.id} is successfully authenticated`,
+  const accountName = response.data?.name ?? response.data?.id ?? "";
+  res.type("text/plain").send(
+    `Account ${accountName} is successfully authenticated`,
   );
 });
 

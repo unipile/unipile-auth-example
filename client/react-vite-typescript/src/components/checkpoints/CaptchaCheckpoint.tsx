@@ -48,6 +48,7 @@ export function ArkoseLabsCaptcha({
 }: Props) {
   useEffect(() => {
     const arkoseMessageHandler = (e: MessageEvent<unknown>) => {
+      if (!e.origin.endsWith("arkoselabs.com")) return;
       if (typeof e.data === "string") {
         const eventData = JSON.parse(e.data);
         if (isChallengeEvent(eventData)) {
