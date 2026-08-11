@@ -1,6 +1,7 @@
 import qrcode from "qrcode";
-import { useEffect, useRef, useState } from "react";
-import type { SolveCheckpointResponse, GetAccountResponse } from "unipile";
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { GetAccountResponse } from "@unipile/sdk";
+import type { AuthenticationResponse } from "../../lib/unipile";
 import { solveCheckpoint, startAuthIntent } from "../../lib/unipile";
 
 export function QrCodeFlowContainer({
@@ -13,7 +14,7 @@ export function QrCodeFlowContainer({
   const [account, setAccount] = useState<GetAccountResponse>();
   const [shouldRetry, setShouldRetry] = useState(false);
 
-  const handleSuccess = (response: SolveCheckpointResponse) => {
+  const handleSuccess = useCallback((response: AuthenticationResponse) => {
     if (response.object === "AuthenticationQrCode") {
       // Display the QR Code
       qrcode.toCanvas(canvasRef.current, response.qrcode);
@@ -30,7 +31,7 @@ export function QrCodeFlowContainer({
         });
     }
     if (response.object === "Account") setAccount(response);
-  };
+  }, []);
 
   const handleRetry = () => {
     setShouldRetry(false);
@@ -50,7 +51,7 @@ export function QrCodeFlowContainer({
         credentials: { qrcode: true },
       }).then(handleSuccess);
     }
-  }, [provider]);
+  }, [handleSuccess, provider]);
 
   if (shouldRetry) {
     return <button onClick={handleRetry}>Retry</button>;

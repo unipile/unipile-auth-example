@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import type { SolveCheckpointResponse } from "unipile";
+import type { AuthenticationResponse } from "../../lib/unipile";
 import { solveCheckpoint } from "../../lib/unipile";
 
 export function CaptchaCheckpoint({
@@ -11,7 +11,7 @@ export function CaptchaCheckpoint({
   intent_id: string;
   data: string;
   public_key: string;
-  onSuccess: (data: SolveCheckpointResponse) => void;
+  onSuccess: (data: AuthenticationResponse) => void;
 }) {
   const handleResolution = async (token: string) => {
     console.log(token);
@@ -92,7 +92,7 @@ export function ArkoseLabsCaptcha({
       setupEnforcementScript.remove();
       apiScript.remove();
     };
-  }, []);
+  }, [data, onError, onSuccess, public_key]);
 
   return <div id="arkose"></div>;
 }

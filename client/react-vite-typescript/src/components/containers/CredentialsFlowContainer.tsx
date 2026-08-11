@@ -1,16 +1,17 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import type {
-  SolveCheckpointResponse,
   StartAuthIntentResponse,
   GetAccountResponse,
-} from "unipile";
+} from "@unipile/sdk";
 import { CodeInputCheckpoint } from "../checkpoints/CodeInputCheckpoint";
 import { CaptchaCheckpoint } from "../checkpoints/CaptchaCheckpoint";
 import { ActionCheckpoint } from "../checkpoints/ActionCheckpoint";
-
-type AuthenticationCheckpoint = SolveCheckpointResponse & {
-  object: "AuthenticationCheckpoint";
-};
+import { SelectionCheckpoint } from "../checkpoints/SelectionCheckpoint";
+import { OtpOrInAppValidationCheckpoint } from "../checkpoints/OtpOrInAppValidationCheckpoint";
+import type {
+  AuthenticationCheckpoint,
+  AuthenticationResponse,
+} from "../../lib/unipile";
 
 export function CredentialsFlowContainer({
   children,
@@ -22,10 +23,17 @@ export function CredentialsFlowContainer({
   const [checkpoint, setCheckpoint] = useState<AuthenticationCheckpoint>();
   const [account, setAccount] = useState<GetAccountResponse>();
 
-  const handleSuccess = (data: StartAuthIntentResponse) => {
-    if (data.object === "AuthenticationCheckpoint") setCheckpoint(data);
-    if (data.object === "Account") setAccount(data);
-  };
+  const handleSuccess = useCallback((data: AuthenticationResponse) => {
+    if (data.object === "AuthenticationCheckpoint") {
+      setCheckpoint(data);
+      return;
+    }
+
+    if (data.object === "Account") {
+      setCheckpoint(undefined);
+      setAccount(data);
+    }
+  }, []);
 
   if (checkpoint) {
     const { type } = checkpoint.checkpoint;
@@ -42,9 +50,10 @@ export function CredentialsFlowContainer({
     }
 
     if (type === "OTP") {
+      const channel = checkpoint.checkpoint.channel?.toLowerCase();
       return (
         <CodeInputCheckpoint
-          title={`A One-Time Password has been sent to your email`}
+          title={`A one-time password has been sent${channel ? ` via ${channel}` : ""}`}
           placeholder="Code"
           intent_id={checkpoint.intent_id}
           onSuccess={handleSuccess}
@@ -78,6 +87,55 @@ export function CredentialsFlowContainer({
       return (
         <ActionCheckpoint
           title={`Validate your identity from the provider's app`}
+          intent_id={checkpoint.intent_id}
+          onSuccess={handleSuccess}
+        />
+      );
+    }
+
+    if (type === "OTP_OR_IN_APP_VALIDATION") {
+      return (
+        <OtpOrInAppValidationCheckpoint
+          intent_id={checkpoint.intent_id}
+          channel={checkpoint.checkpoint.channel}
+          onSuccess={handleSuccess}
+        />
+      );
+    }
+
+    if (type === "CONTRACT_SELECTION") {
+      return (
+        <SelectionCheckpoint
+          title="Select a contract"
+          name="contract"
+          options={checkpoint.checkpoint.contracts.map(({ id, name }) => ({
+            id,
+            label: name,
+          }))}
+          intent_id={checkpoint.intent_id}
+          action="solve"
+          onSuccess={handleSuccess}
+        />
+      );
+    }
+
+    if (type === "CHALLENGE_SELECTION") {
+      return (
+        <SelectionCheckpoint
+          title="Choose a verification method"
+          name="challenge"
+          options={checkpoint.checkpoint.challenges}
+          intent_id={checkpoint.intent_id}
+          action="request"
+          onSuccess={handleSuccess}
+        />
+      );
+    }
+
+    if (type === "LOADING") {
+      return (
+        <ActionCheckpoint
+          title="Authentication in progress"
           intent_id={checkpoint.intent_id}
           onSuccess={handleSuccess}
         />

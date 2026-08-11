@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      '@unipile/sdk':
+        specifier: file:../../../unipile-node
+        version: file:../../../unipile-node
       qrcode:
         specifier: ^1.5.4
         version: 1.5.4
@@ -17,9 +20,6 @@ importers:
       react-dom:
         specifier: ^19.1.0
         version: 19.1.0(react@19.1.0)
-      unipile:
-        specifier: file:../../../unipile-sdks/unipile-node
-        version: file:../../../unipile-sdks/unipile-node
     devDependencies:
       '@eslint/js':
         specifier: ^9.25.0
@@ -582,6 +582,9 @@ packages:
     resolution: {integrity: sha512-xoh5rJ+tgsRKoXnkBPFRLZ7rjKM0AfVbC68UZ/ECXoDbfggb9RbEySN359acY1vS3qZ0jVTVWzbtfapwm5ztxw==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
 
+  '@unipile/sdk@file:../../../unipile-node':
+    resolution: {directory: ../../../unipile-node, type: directory}
+
   '@vitejs/plugin-react@4.5.2':
     resolution: {integrity: sha512-QNVT3/Lxx99nMQWJWF7K4N6apUEuT0KlZA3mx/mVaoGj3smm/8rc8ezz15J1pcbcjDK0V15rpHetVfya08r76Q==}
     engines: {node: ^14.18.0 || >=16.0.0}
@@ -1139,9 +1142,6 @@ packages:
 
   undici-types@7.8.0:
     resolution: {integrity: sha512-9UJ2xGDvQ43tYyVMpuHlsgApydB8ZKfVYTsLDhXkFL/6gfkp+U8xTGdh8pMJv1SpZna0zxG1DwsKZsreLbXBxw==}
-
-  unipile@file:../../../unipile-sdks/unipile-node:
-    resolution: {directory: ../../../unipile-sdks/unipile-node, type: directory}
 
   update-browserslist-db@1.1.3:
     resolution: {integrity: sha512-UxhIZQ+QInVdunkDAaiazvvT/+fXL5Osr0JZlJulepYu6Jd7qJtDZjlur0emRlT71EN3ScPoE7gvsuIKKNavKw==}
@@ -1705,6 +1705,8 @@ snapshots:
       '@typescript-eslint/types': 8.34.1
       eslint-visitor-keys: 4.2.1
 
+  '@unipile/sdk@file:../../../unipile-node': {}
+
   '@vitejs/plugin-react@4.5.2(vite@6.3.5(@types/node@24.0.4))':
     dependencies:
       '@babel/core': 7.27.4
@@ -2243,8 +2245,6 @@ snapshots:
   typescript@5.8.3: {}
 
   undici-types@7.8.0: {}
-
-  unipile@file:../../../unipile-sdks/unipile-node: {}
 
   update-browserslist-db@1.1.3(browserslist@4.25.0):
     dependencies:

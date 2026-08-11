@@ -62,6 +62,29 @@ def _error_response(exception: ApiException) -> Response:
     return PlainTextResponse(status_code=status_code, content=str(body))
 
 
+def _post_custom_auth(path: str, body: Any) -> Any:
+    params = custom_auth_api.api_client.param_serialize(
+        method="POST",
+        resource_path=path,
+        path_params={},
+        query_params=[],
+        header_params={
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+        },
+        body=body,
+        post_params=[],
+        files={},
+        auth_settings=["apiKey"],
+        collection_formats={},
+        _host=None,
+        _request_auth=None,
+    )
+    response_data = custom_auth_api.api_client.call_api(*params)
+    response_data.read()
+    return json.loads(response_data.data.decode("utf-8"))
+
+
 @app.post("/auth-intent")
 def auth_intent(body: Any = Body(...)) -> Response:
     try:
@@ -100,6 +123,16 @@ def solve_checkpoint(body: Any = Body(...)) -> Response:
             response_types_map={"200": "SolveCheckpoint200Response"},
         ).data
         return JSONResponse(content=_to_response_data(response))
+    except ApiException as exception:
+        return _error_response(exception)
+
+
+@app.post("/request-checkpoint")
+def request_checkpoint(body: Any = Body(...)) -> Response:
+    try:
+        return JSONResponse(
+            content=_post_custom_auth("/v2/auth/checkpoint/request", body)
+        )
     except ApiException as exception:
         return _error_response(exception)
 

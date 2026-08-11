@@ -10,7 +10,7 @@ If you want a low-code solution to link Accounts, please refere to our [Hosted A
 
 To allow users to authenticate their accounts from within your application, the steps will vary depending on the authentication flow used by the provider:
 
-- [Credentials Flow](https://developer.unipile.com/v2.0/docs/credentials-flow) : The provider accepts a set of credentials—such as a username and password, tokens, or connection parameters. During this process, the provider may also require the user to solve additional challenges like Two-Factor Authentication (2FA), One-Time Passwords (OTP), CAPTCHAs, or in-app validations.
+- [Credentials Flow](https://developer.unipile.com/v2.0/docs/credentials-flow) : The provider accepts a set of credentials—such as a username and password, tokens, or connection parameters. During this process, the provider may also require the user to solve additional challenges like Two-Factor Authentication (2FA), One-Time Passwords (OTP), CAPTCHAs, in-app validations, verification-method selection, or contract selection.
 - [QR Code Flow](https://developer.unipile.com/v2.0/docs/qr-code-flow) : The provider returns a QR code that must be displayed to the user. Your application should wait until the code is scanned and the authentication is completed. Each QR code have a short living time and must be refreshed when expired.
 - [OAuth Flow](https://developer.unipile.com/v2.0/docs/oauth-flow): The provider uses a standard OAuth process, which involves redirecting the user to a login and consent screen. Once the user grants permission, they are redirected back to your application.
 

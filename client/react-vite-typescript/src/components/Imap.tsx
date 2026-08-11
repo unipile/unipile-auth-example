@@ -1,4 +1,4 @@
-import type { StartAuthIntentResponse } from "unipile";
+import type { StartAuthIntentResponse } from "@unipile/sdk";
 import { CredentialsFlowContainer } from "./containers/CredentialsFlowContainer";
 import { useState } from "react";
 import { startAuthIntent } from "../lib/unipile";

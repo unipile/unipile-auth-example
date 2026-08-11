@@ -1,5 +1,5 @@
-import { useEffect, useRef } from "react";
-import type { SolveCheckpointResponse } from "unipile";
+import { useEffect } from "react";
+import type { AuthenticationResponse } from "../../lib/unipile";
 import { solveCheckpoint } from "../../lib/unipile";
 
 export function ActionCheckpoint({
@@ -9,19 +9,27 @@ export function ActionCheckpoint({
 }: {
   title: string;
   intent_id: string;
-  onSuccess: (data: SolveCheckpointResponse) => void;
+  onSuccess: (data: AuthenticationResponse) => void;
 }) {
-  const waiting = useRef(false);
-
   useEffect(() => {
-    if (waiting.current) return;
-    waiting.current = true;
+    const controller = new AbortController();
 
-    solveCheckpoint({
-      intent_id,
-      code: "",
-    }).then(onSuccess);
-  }, []);
+    solveCheckpoint(
+      {
+        intent_id,
+        code: "",
+      },
+      controller.signal,
+    )
+      .then(onSuccess)
+      .catch((error: unknown) => {
+        if (!(error instanceof DOMException && error.name === "AbortError")) {
+          console.error(error);
+        }
+      });
+
+    return () => controller.abort();
+  }, [intent_id, onSuccess]);
 
   return (
     <div>

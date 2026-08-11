@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      '@unipile/sdk':
+        specifier: file:../../../unipile-node
+        version: file:../../../unipile-node
       body-parser:
         specifier: ^2.2.0
         version: 2.2.0
@@ -20,9 +23,6 @@ importers:
       express:
         specifier: ^5.1.0
         version: 5.1.0
-      unipile:
-        specifier: file:../../../unipile-sdks/unipile-node
-        version: file:../../../unipile-sdks/unipile-node
     devDependencies:
       '@types/body-parser':
         specifier: ^1.19.6
@@ -230,6 +230,9 @@ packages:
 
   '@types/serve-static@1.15.8':
     resolution: {integrity: sha512-roei0UY3LhpOJvjbIP6ZZFngyLKl5dskOtDhxY5THRSpO+ZI+nzJ+m5yUMzGrp89YRa7lvknKkMYjqQFGwA7Sg==}
+
+  '@unipile/sdk@file:../../../unipile-node':
+    resolution: {directory: ../../../unipile-node, type: directory}
 
   accepts@2.0.0:
     resolution: {integrity: sha512-5cvg6CtKwfgdmVqY1WIiXKc3Q1bkRqGLi+2W/6ao+6Y7gu/RCwRuAhGEzh5B4KlszSuTLgZYuqFqo5bImjNKng==}
@@ -523,9 +526,6 @@ packages:
   undici-types@7.8.0:
     resolution: {integrity: sha512-9UJ2xGDvQ43tYyVMpuHlsgApydB8ZKfVYTsLDhXkFL/6gfkp+U8xTGdh8pMJv1SpZna0zxG1DwsKZsreLbXBxw==}
 
-  unipile@file:../../../unipile-sdks/unipile-node:
-    resolution: {directory: ../../../unipile-sdks/unipile-node, type: directory}
-
   unpipe@1.0.0:
     resolution: {integrity: sha512-pjy2bYhSsufwWlKwPc+l3cN7+wuJlK6uz0YdJEOlQDbl6jo/YlPi4mb8agUkVC8BF7V8NuzeyPNqRksA3hztKQ==}
     engines: {node: '>= 0.8'}
@@ -662,6 +662,8 @@ snapshots:
       '@types/http-errors': 2.0.5
       '@types/node': 24.0.3
       '@types/send': 0.17.5
+
+  '@unipile/sdk@file:../../../unipile-node': {}
 
   accepts@2.0.0:
     dependencies:
@@ -1010,8 +1012,6 @@ snapshots:
   typescript@5.8.3: {}
 
   undici-types@7.8.0: {}
-
-  unipile@file:../../../unipile-sdks/unipile-node: {}
 
   unpipe@1.0.0: {}
 

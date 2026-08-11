@@ -3,7 +3,7 @@ import cors from "cors";
 import parser from "body-parser";
 import "dotenv/config";
 
-import { UnipileCustomAuth, UnipileAccounts } from "unipile";
+import { UnipileCustomAuth, UnipileAccounts } from "@unipile/sdk";
 
 const key = process.env.UNIPILE_API_KEY ?? "";
 
@@ -44,6 +44,26 @@ app.post("/solve-checkpoint", async (req: Request, res: Response) => {
   }
 
   res.send(response.data);
+});
+
+app.post("/request-checkpoint", async (req: Request, res: Response) => {
+  const response = await fetch(
+    "https://api.unipile.com/v2/auth/checkpoint/request",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-API-KEY": key,
+      },
+      body: JSON.stringify(req.body),
+    },
+  );
+  const body = await response.text();
+
+  res
+    .status(response.status)
+    .type(response.headers.get("content-type") ?? "application/json")
+    .send(body);
 });
 
 app.get("/oauth-callback", async (req: Request, res: Response) => {
